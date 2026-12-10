@@ -2,6 +2,7 @@ import { useState } from "react";
 import TodoListProject from "../../projects/todo-list/src/App.jsx";
 import TabsProject from "../../projects/tabs/TabsProject.jsx";
 import ContactFormProject from "../../projects/contact-form/ContactFormProject.jsx";
+import JobBoardProject from "../../projects/hacker-news-jobs/JobBoardProject.jsx";
 
 const PROJECTS = [
   {
@@ -21,6 +22,12 @@ const PROJECTS = [
     label: "Contact Form",
     summary: "Form submission",
     component: ContactFormProject,
+  },
+  {
+    id: "hacker-news-jobs",
+    label: "Hacker New Jobs",
+    summary: "Live job board",
+    component: JobBoardProject,
   },
 ];
 
