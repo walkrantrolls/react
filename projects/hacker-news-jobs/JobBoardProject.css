@@ -1,0 +1,7 @@
+.job-board-project-frame {
+  display: block;
+  width: 100%;
+  min-height: min(860px, calc(100vh - 70px));
+  border: 0;
+  background: #f6f7f5;
+}

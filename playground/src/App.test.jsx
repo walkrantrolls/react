@@ -41,4 +41,17 @@ describe("React project playground", () => {
       expect.stringMatching(/\/contact-form-demo\.html$/),
     );
   });
+
+  it("opens Hacker News Jobs from the project sidebar", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const tablist = screen.getByRole("tablist", { name: "React projects" });
+    await user.click(within(tablist).getByRole("tab", { name: /HN Jobs/ }));
+
+    expect(screen.getByTitle("Hacker News Jobs Board demo")).toHaveAttribute(
+      "src",
+      expect.stringMatching(/\/jobs-demo\.html$/),
+    );
+  });
 });
