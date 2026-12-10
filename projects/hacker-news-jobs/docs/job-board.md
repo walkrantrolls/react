@@ -1,4 +1,4 @@
-# Hacker News Jobs Board
+# Hacker New Jobs Board
 
 ## Problem
 
@@ -7,6 +7,8 @@ Display the newest jobs from YC companies using the Hacker News API. The API fir
 ## Implementation
 
 `App.tsx` retrieves the `jobstories` ID list, then requests item details in parallel. It presents six available jobs per page, skipping missing, deleted, or dead records. If a batch contains unavailable records, it reads the next IDs until it fills the page or runs out of IDs.
+
+`JobPost.tsx` renders one posting's title, poster, and timestamp. A returned URL makes the title an external link.
 
 An `AbortController` cancels outstanding requests when the component unmounts. A ref prevents duplicate concurrent requests, while another ref tracks the next unconsumed job ID. The project is displayed in an iframe so its page styles stay scoped.
 
@@ -31,7 +33,7 @@ An `AbortController` cancels outstanding requests when the component unmounts. A
 
 ## Tests
 
-Run `npm test` from `playground/`. Tests cover loading state, six initial jobs, job links, filling a page around unavailable records, keyboard activation, disabled loading state, partial final pages, and avoiding empty details requests. All network requests are mocked.
+Run `npm test` from `playground/`. Tests cover loading state, six initial jobs, job links, filling a page around unavailable records, keyboard activation, disabled loading state, partial final pages, and avoiding empty details requests. JobPost tests cover row content and URL behavior. All network requests are mocked.
 
 ## Complexity
 

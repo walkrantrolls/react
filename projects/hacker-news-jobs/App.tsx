@@ -1,22 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import JobPost from "./JobPost";
+import type { Job } from "./types";
 
 const PAGE_SIZE = 6;
 const API_URL = "https://hacker-news.firebaseio.com/v0";
-
-const timestampFormatter = new Intl.DateTimeFormat(undefined, {
-  dateStyle: "medium",
-  timeStyle: "short",
-});
-
-type Job = {
-  id: number;
-  by?: string;
-  time: number;
-  title: string;
-  url?: string;
-  deleted?: boolean;
-  dead?: boolean;
-};
 
 type Status = "loading-ids" | "loading-jobs" | "idle" | "error";
 
@@ -117,7 +104,7 @@ export default function App() {
   return (
     <div className="app">
       <p className="eyebrow">HACKER NEWS / YC COMPANIES</p>
-      <h1 className="title">Hacker News Jobs Board</h1>
+      <h1 className="title">Hacker New Jobs Board</h1>
       <p className="intro">
         Recent roles posted by YC companies, gathered from the Hacker News API.
       </p>
@@ -127,29 +114,9 @@ export default function App() {
       </p>
 
       <div className="jobs" role="list" aria-label="Job postings">
-        {jobs.map((job) => {
-          const jobDate = new Date(job.time * 1000);
-          return (
-            <article className="post" role="listitem" key={job.id}>
-              <h2 className="post__title">
-                {job.url ? (
-                  <a href={job.url} target="_blank" rel="noopener noreferrer">
-                    {job.title}
-                  </a>
-                ) : (
-                  job.title
-                )}
-              </h2>
-              <p className="post__metadata">
-                <span>Posted by {job.by ?? "Unknown"}</span>
-                <span aria-hidden="true">·</span>
-                <time dateTime={jobDate.toISOString()}>
-                  {timestampFormatter.format(jobDate)}
-                </time>
-              </p>
-            </article>
-          );
-        })}
+        {jobs.map((job) => (
+          <JobPost key={job.id} job={job} />
+        ))}
       </div>
 
       {showLoadButton && (

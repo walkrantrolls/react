@@ -5,7 +5,7 @@ export default function JobBoardProject() {
     <iframe
       className="job-board-project-frame"
       src={`${import.meta.env.BASE_URL}jobs-demo.html`}
-      title="Hacker News Jobs Board demo"
+      title="Hacker New Jobs Board demo"
     />
   );
 }

@@ -83,6 +83,7 @@ describe("Hacker News Jobs Board", () => {
     render(<App />);
 
     const jobs = await screen.findByRole("list", { name: "Job postings" });
+    expect(screen.getByRole("heading", { name: "Hacker New Jobs Board" })).toBeInTheDocument();
     await screen.findByText("Job 6");
     expect(within(jobs).getAllByRole("listitem")).toHaveLength(6);
     const link = screen.getByRole("link", { name: "Job 1" });

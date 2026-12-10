@@ -25,7 +25,7 @@ const PROJECTS = [
   },
   {
     id: "hacker-news-jobs",
-    label: "HN Jobs",
+    label: "Hacker New Jobs",
     summary: "Live job board",
     component: JobBoardProject,
   },
