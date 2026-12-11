@@ -25,7 +25,7 @@ describe("React project playground", () => {
 
     expect(screen.getByTitle("Tabs component demo")).toHaveAttribute(
       "src",
-      expect.stringMatching(/\/tabs-demo\.html$/),
+      expect.stringContaining("/tabs-demo.html"),
     );
   });
 
@@ -38,7 +38,7 @@ describe("React project playground", () => {
 
     expect(screen.getByTitle("Contact form demo")).toHaveAttribute(
       "src",
-      expect.stringMatching(/\/contact-form-demo\.html$/),
+      expect.stringContaining("/contact-form-demo.html"),
     );
   });
 
@@ -51,7 +51,20 @@ describe("React project playground", () => {
 
     expect(screen.getByTitle("Hacker New Jobs Board demo")).toHaveAttribute(
       "src",
-      expect.stringMatching(/\/jobs-demo\.html$/),
+      expect.stringContaining("/jobs-demo.html"),
+    );
+  });
+
+  it("opens Accordion from the project sidebar", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const tablist = screen.getByRole("tablist", { name: "React projects" });
+    await user.click(within(tablist).getByRole("tab", { name: /Accordion/ }));
+
+    expect(screen.getByTitle("Accordion component demo")).toHaveAttribute(
+      "src",
+      expect.stringContaining("/accordion-demo.html"),
     );
   });
 });

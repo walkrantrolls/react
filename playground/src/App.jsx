@@ -3,19 +3,20 @@ import TodoListProject from "../../projects/todo-list/src/App.jsx";
 import TabsProject from "../../projects/tabs/TabsProject.jsx";
 import ContactFormProject from "../../projects/contact-form/ContactFormProject.jsx";
 import JobBoardProject from "../../projects/hacker-news-jobs/JobBoardProject.jsx";
+import AccordionProject from "../../projects/accordion/AccordionProject.jsx";
 
 const PROJECTS = [
   {
-    id: "todo-list",
-    label: "Todo List",
-    summary: "Task manager",
-    component: TodoListProject,
+    id: "accordion",
+    label: "Accordion",
+    summary: "Independent sections",
+    component: AccordionProject,
   },
   {
-    id: "tabs",
-    label: "Tabs",
-    summary: "Reusable UI component",
-    component: TabsProject,
+    id: "hacker-news-jobs",
+    label: "Hacker New Jobs",
+    summary: "Live job board",
+    component: JobBoardProject,
   },
   {
     id: "contact-form",
@@ -24,15 +25,21 @@ const PROJECTS = [
     component: ContactFormProject,
   },
   {
-    id: "hacker-news-jobs",
-    label: "Hacker New Jobs",
-    summary: "Live job board",
-    component: JobBoardProject,
+    id: "tabs",
+    label: "Tabs",
+    summary: "Reusable UI component",
+    component: TabsProject,
+  },
+  {
+    id: "todo-list",
+    label: "Todo List",
+    summary: "Task manager",
+    component: TodoListProject,
   },
 ];
 
 export default function App() {
-  const [activeProjectId, setActiveProjectId] = useState(PROJECTS[0].id);
+  const [activeProjectId, setActiveProjectId] = useState("todo-list");
   const activeProject = PROJECTS.find((project) => project.id === activeProjectId);
   const ActiveProject = activeProject.component;
 

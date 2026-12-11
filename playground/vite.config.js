@@ -15,6 +15,7 @@ export default defineConfig({
         tabsDemo: resolve(projectRoot, "tabs-demo.html"),
         contactFormDemo: resolve(projectRoot, "contact-form-demo.html"),
         jobsDemo: resolve(projectRoot, "jobs-demo.html"),
+        accordionDemo: resolve(projectRoot, "accordion-demo.html"),
       },
     },
   },
