@@ -7,22 +7,10 @@ import AccordionProject from "../../projects/accordion/AccordionProject.jsx";
 
 const PROJECTS = [
   {
-    id: "todo-list",
-    label: "Todo List",
-    summary: "Task manager",
-    component: TodoListProject,
-  },
-  {
-    id: "tabs",
-    label: "Tabs",
-    summary: "Reusable UI component",
-    component: TabsProject,
-  },
-  {
-    id: "contact-form",
-    label: "Contact Form",
-    summary: "Form submission",
-    component: ContactFormProject,
+    id: "accordion",
+    label: "Accordion",
+    summary: "Independent sections",
+    component: AccordionProject,
   },
   {
     id: "hacker-news-jobs",
@@ -31,15 +19,27 @@ const PROJECTS = [
     component: JobBoardProject,
   },
   {
-    id: "accordion",
-    label: "Accordion",
-    summary: "Independent sections",
-    component: AccordionProject,
+    id: "contact-form",
+    label: "Contact Form",
+    summary: "Form submission",
+    component: ContactFormProject,
+  },
+  {
+    id: "tabs",
+    label: "Tabs",
+    summary: "Reusable UI component",
+    component: TabsProject,
+  },
+  {
+    id: "todo-list",
+    label: "Todo List",
+    summary: "Task manager",
+    component: TodoListProject,
   },
 ];
 
 export default function App() {
-  const [activeProjectId, setActiveProjectId] = useState(PROJECTS[0].id);
+  const [activeProjectId, setActiveProjectId] = useState("todo-list");
   const activeProject = PROJECTS.find((project) => project.id === activeProjectId);
   const ActiveProject = activeProject.component;
 
