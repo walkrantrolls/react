@@ -3,6 +3,7 @@ import TodoListProject from "../../projects/todo-list/src/App.jsx";
 import TabsProject from "../../projects/tabs/TabsProject.jsx";
 import ContactFormProject from "../../projects/contact-form/ContactFormProject.jsx";
 import JobBoardProject from "../../projects/hacker-news-jobs/JobBoardProject.jsx";
+import AccordionProject from "../../projects/accordion/AccordionProject.jsx";
 
 const PROJECTS = [
   {
@@ -28,6 +29,12 @@ const PROJECTS = [
     label: "Hacker New Jobs",
     summary: "Live job board",
     component: JobBoardProject,
+  },
+  {
+    id: "accordion",
+    label: "Accordion",
+    summary: "Independent sections",
+    component: AccordionProject,
   },
 ];
 
